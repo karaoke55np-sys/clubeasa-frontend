@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Modules | clubeasa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .buy-page-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 30px 20px 80px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ── Page title ── */
+        .buy-page-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            background: linear-gradient(45deg, var(--light-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .buy-page-subtitle {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* ── Back button ── */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            font-size: 13px;
+            text-decoration: none;
+            margin-bottom: 24px;
+            transition: var(--transition);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .back-link:hover { opacity: 0.7; }
+
+        /* ── Module cards ── */
+        .module-select-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .module-select-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 22px 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-select-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 4px;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .module-select-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 30px rgba(0,212,255,0.15);
+            transform: translateY(-3px);
+        }
+
+        .module-select-card.selected {
+            border-color: var(--primary-color);
+            background: rgba(0,212,255,0.07);
+            box-shadow: 0 8px 30px rgba(0,212,255,0.2);
+        }
+
+        .module-select-card.selected::before {
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .module-select-card.owned {
+            opacity: 0.55;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .card-inner {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* Checkbox */
+        .select-check {
+            width: 26px;
+            height: 26px;
+            border: 2px solid var(--glass-border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .module-select-card.selected .select-check {
+            background: linear-gradient(135deg, var(--primary-color), #0099cc);
+            border-color: var(--primary-color);
+        }
+
+        .select-check i {
+            color: white;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .module-select-card.selected .select-check i { opacity: 1; }
+
+        /* Icon */
+        .card-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(255,77,0,0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .module-select-card.selected .card-icon {
+            background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(255,77,0,0.2));
+            box-shadow: 0 0 20px rgba(0,212,255,0.2);
+        }
+
+        .card-icon i {
+            font-size: 22px;
+            color: var(--primary-color);
+        }
+
+        /* Info */
+        .card-info { flex: 1; }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--light-color);
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 10px;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctag {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.07);
+            color: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ctag.free {
+            background: rgba(0,255,136,0.1);
+            color: var(--accent-color);
+            border-color: rgba(0,255,136,0.3);
+        }
+
+        .ctag.owned-tag {
+            background: rgba(0,212,255,0.1);
+            color: var(--primary-color);
+            border-color: rgba(0,212,255,0.3);
+        }
+
+        /* Price */
+        .card-price {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .card-price-amount {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .card-price-period {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ── Duration ── */
+        .section-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .box-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .dur-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 12px;
+        }
+
+        .dur-option {
+            padding: 14px 10px;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.03);
+            color: rgba(255,255,255,0.5);
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .dur-option:hover {
+            border-color: rgba(0,212,255,0.4);
+            color: var(--light-color);
+        }
+
+        .dur-option.active {
+            border-color: var(--primary-color);
+            background: rgba(0,212,255,0.1);
+            color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(0,212,255,0.15);
+        }
+
+        .dur-months {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+            color: inherit;
+        }
+
+        .dur-sub {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .dur-save {
+            font-size: 10px;
+            color: var(--accent-color);
+            margin-top: 4px;
+            display: block;
+            min-height: 14px;
+        }
+
+        /* ── Summary ── */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .summary-row:last-child { border-bottom: none; }
+
+        .summary-row i { color: var(--accent-color); margin-right: 8px; }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 18px;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4px;
+        }
+
+        .total-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .total-sub {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+            margin-top: 4px;
+        }
+
+        .total-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(0,212,255,0.4);
+        }
+
+        .empty-note {
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+            padding: 10px 0;
+        }
+
+        /* ── Checkout btn ── */
+        .checkout-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary-color), #0099cc);
+            border: none;
+            border-radius: var(--border-radius);
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.05em;
+            box-shadow: 0 5px 20px rgba(0,212,255,0.25);
+        }
+
+        .checkout-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,212,255,0.4);
+        }
+
+        .checkout-btn:disabled {
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.3);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .secure-note {
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 12px;
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .secure-note i { color: var(--accent-color); }
+
+        /* Login notice */
+        .login-notice {
+            background: rgba(0,212,255,0.07);
+            border: 1px solid rgba(0,212,255,0.2);
+            border-radius: var(--border-radius);
+            padding: 20px 24px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-notice p { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 12px; }
+        .login-notice a { color: var(--primary-color); text-decoration: none; font-weight: 600; font-family: 'Orbitron', sans-serif; font-size: 13px; }
+
+        @media (max-width: 600px) {
+            .card-inner { flex-wrap: wrap; }
+            .card-price { width: 100%; text-align: left; margin-top: 8px; }
+            .dur-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+
+    <div class="mode-switcher">
+        <button class="mode-btn active" data-mode="dark"><i class="fas fa-moon"></i></button>
+        <button class="mode-btn" data-mode="light"><i class="fas fa-sun"></i></button>
+        <button class="mode-btn" data-mode="yellow"><i class="fas fa-brush"></i></button>
+    </div>
+
+    <div class="main-container">
+        <div class="buy-page-wrap">
+
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+
+            <h1 class="buy-page-title">Choose Your Modules</h1>
+            <p class="buy-page-subtitle">Select one module to unlock · $10/month · Purchase additional modules separately</p>
+
+            <!-- Login notice -->
+            <div class="login-notice" id="login-notice" style="display:none;">
+                <p>You need to be logged in to purchase modules.</p>
+                <a href="index.html"><i class="fas fa-sign-in-alt"></i> Login or Create Account →</a>
+            </div>
+
+            <!-- Module list -->
+            <div class="module-select-list">
+
+                <div class="module-select-card" data-module="07" onclick="event.preventDefault(); toggleModule(this)">
+                    <div class="card-inner">
+                        <div class="select-check"><i class="fas fa-check"></i></div>
+                        <div class="card-icon"><i class="fas fa-tools"></i></div>
+                        <div class="card-info">
+                            <div class="card-title">Module 07 — Maintenance Practice</div>
+                            <div class="card-desc">Tools, safety, documentation, procedures & human factors</div>
+                            <div class="card-tags">
+                                <span class="ctag">400+ Questions</span>
+                                <span class="ctag free">40% Free</span>
+                                <span class="ctag">Full unlock on purchase</span>
+                            </div>
+                            <div id="badge-07" style="margin-top:8px;"></div>
+                        </div>
+                        <div class="card-price">
+                            <div class="card-price-amount">$10</div>
+                            <div class="card-price-period">per month</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-select-card" data-module="10" onclick="event.preventDefault(); toggleModule(this)">
+                    <div class="card-inner">
+                        <div class="select-check"><i class="fas fa-check"></i></div>
+                        <div class="card-icon"><i class="fas fa-gavel"></i></div>
+                        <div class="card-info">
+                            <div class="card-title">Module 10 — Aviation Legislation</div>
+                            <div class="card-desc">EASA regulations, Part 66, Part 145, Part M & Part 21</div>
+                            <div class="card-tags">
+                                <span class="ctag">300+ Questions</span>
+                                <span class="ctag free">40% Free</span>
+                                <span class="ctag">Full unlock on purchase</span>
+                            </div>
+                            <div id="badge-10" style="margin-top:8px;"></div>
+                        </div>
+                        <div class="card-price">
+                            <div class="card-price-amount">$10</div>
+                            <div class="card-price-period">per month</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Duration -->
+            <div class="section-box">
+                <div class="box-label"><i class="fas fa-calendar-alt" style="color:var(--primary-color);margin-right:8px;"></i>Select Duration</div>
+                <div class="dur-grid">
+                    <button class="dur-option active" data-months="1" onclick="selectDuration(this)">
+                        <span class="dur-months">1 Month</span>
+                        <span class="dur-sub">$10 / module</span>
+                        <span class="dur-save"></span>
+                    </button>
+                    <button class="dur-option" data-months="2" onclick="selectDuration(this)">
+                        <span class="dur-months">2 Months</span>
+                        <span class="dur-sub">$20 / module</span>
+                        <span class="dur-save">More study time</span>
+                    </button>
+                    <button class="dur-option" data-months="3" onclick="selectDuration(this)">
+                        <span class="dur-months">3 Months</span>
+                        <span class="dur-sub">$30 / module</span>
+                        <span class="dur-save">✓ Best value</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order summary -->
+            <div class="section-box">
+                <div class="box-label"><i class="fas fa-receipt" style="color:var(--primary-color);margin-right:8px;"></i>Order Summary</div>
+                <div id="summary-rows">
+                    <div class="empty-note">No modules selected yet</div>
+                </div>
+                <div class="summary-total">
+                    <div>
+                        <div class="total-label">Total Due</div>
+                        <div class="total-sub" id="total-sub">Select modules above</div>
+                    </div>
+                    <div class="total-price" id="total-price">$0</div>
+                </div>
+            </div>
+
+            <!-- Checkout -->
+            <button class="checkout-btn" id="checkout-btn" onclick="proceedToCheckout()" disabled>
+                <i class="fas fa-lock"></i>
+                <span id="checkout-label">Select a module to continue</span>
+            </button>
+
+            <div class="secure-note">
+                <i class="fas fa-shield-alt"></i>
+                Payments securely handled by LemonSqueezy &nbsp;·&nbsp; Cancel anytime
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://clubeasa-backend.onrender.com';
+
+        // ── Variant IDs — fill these in from LemonSqueezy ──
+        // Format: PLANS[moduleKey][months]
+        // Same 3 variants used for ALL modules
+        const VARIANTS = { 1: '1609220', 2: '1632799', 3: '1632806' };
+        const PRICES   = { 1: 10, 2: 20, 3: 30 };
+
+
+
+
+
+        let selectedModules = new Set();
+        let selectedMonths  = 1;
+
+        // ── Init ──
+        async function init() {
+            // Mode switcher
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.body.classList.remove('light-mode', 'yellow-tint');
+                    if (btn.dataset.mode === 'light')  document.body.classList.add('light-mode');
+                    if (btn.dataset.mode === 'yellow') document.body.classList.add('yellow-tint');
+                });
+            });
+
+            const token  = localStorage.getItem('clubeasa_token');
+            const userId = localStorage.getItem('clubeasa_userId');
+
+            if (!token || !userId) {
+                // Show login notice instead of redirecting
+                document.getElementById('login-notice').style.display = 'block';
+                document.getElementById('checkout-btn').disabled = true;
+                document.getElementById('checkout-label').textContent = 'Login required to purchase';
+                return;
+            }
+
+            // Check existing subscriptions
+            try {
+                const res  = await fetch(`${API_URL}/api/payment/status`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.isSubscribed && data.modules) {
+                    markOwnedModules(data.modules);
+                }
+            } catch(e) {}
+        }
+
+        function markOwnedModules(modules) {
+            modules.forEach(mod => {
+                const card = document.querySelector(`[data-module="${mod}"]`);
+                const badge = document.getElementById(`badge-${mod}`);
+                if (card) {
+                    card.classList.add('owned');
+                    card.onclick = null;
+                }
+                if (badge) {
+                    badge.innerHTML = `<span class="ctag owned-tag"><i class="fas fa-check-circle"></i> Already subscribed</span>`;
+                }
+            });
+        }
+
+        // ── Toggle module ──
+        function toggleModule(el) {
+            if (el.classList.contains('owned')) return;
+            const mod = el.dataset.module;
+
+            // Deselect all first
+            document.querySelectorAll('.module-select-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // If was already selected, just clear and return
+            if (selectedModules.has(mod)) {
+                selectedModules.clear();
+                updateSummary();
+                return;
+            }
+
+            // Select this one only
+            selectedModules.clear();
+            selectedModules.add(mod);
+            el.classList.add('selected');
+            updateSummary();
+        }
+
+        // ── Duration ──
+        function selectDuration(btn) {
+            document.querySelectorAll('.dur-option').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedMonths = parseInt(btn.dataset.months);
+            updateSummary();
+        }
+
+        // ── Summary ──
+        function updateSummary() {
+            const rows     = document.getElementById('summary-rows');
+            const totalEl  = document.getElementById('total-price');
+            const subEl    = document.getElementById('total-sub');
+            const btn      = document.getElementById('checkout-btn');
+            const label    = document.getElementById('checkout-label');
+
+            if (selectedModules.size === 0) {
+                rows.innerHTML = '<div class="empty-note">No modules selected yet</div>';
+                totalEl.textContent = '$0';
+                subEl.textContent = 'Select modules above';
+                btn.disabled = true;
+                label.textContent = 'Select a module to continue';
+                return;
+            }
+
+            const total  = PRICES[selectedMonths];
+            const months = selectedMonths === 1 ? '1 month' : `${selectedMonths} months`;
+
+            let html = '';
+            selectedModules.forEach(mod => {
+                const name = mod === '07' ? 'Module 07 — Maintenance' : 'Module 10 — Legislation';
+                html += `<div class="summary-row">
+                    <span><i class="fas fa-check-circle"></i>${name}</span>
+                    <span>$${PRICES[selectedMonths]}</span>
+                </div>`;
+            });
+
+            rows.innerHTML = html;
+            totalEl.textContent = `$${total}`;
+            subEl.textContent = `for ${months}`;
+            btn.disabled = false;
+            label.textContent = `Proceed to Payment — $${total}`;
+        }
+
+        // ── Checkout ──
+        async function proceedToCheckout() {
+            const token  = localStorage.getItem('clubeasa_token');
+            const userId = localStorage.getItem('clubeasa_userId');
+
+            if (!token || !userId) {
+                document.getElementById('login-notice').style.display = 'block';
+                return;
+            }
+
+            const btn = document.getElementById('checkout-btn');
+            btn.disabled = true;
+            btn.querySelector('i').className = 'fas fa-spinner fa-spin';
+            document.getElementById('checkout-label').textContent = 'Preparing checkout...';
+
+            const mods      = Array.from(selectedModules);
+            const variantId = VARIANTS[selectedMonths];
+
+            try {
+                const res = await fetch(`${API_URL}/api/payment/create-checkout`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type':  'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        variantId,
+                        modules:   mods,
+                        months:    selectedMonths,
+                        userId,
+                        userEmail: localStorage.getItem('clubeasa_email'),
+                        plan:      mods[0] || 'module',
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.url) {
+                    window.location.href = data.url;
+                } else {
+                    alert(data.error || 'Could not create checkout. Please try again.');
+                    btn.disabled = false;
+                    btn.disabled = false;
+                    document.getElementById('checkout-label').textContent = `Proceed to Payment — $${PRICES[selectedMonths]}`;
+                    btn.querySelector('i').className = 'fas fa-lock';
+                }
+            } catch(e) {
+                alert('Network error. Please try again.');
+                btn.disabled = false;
+                document.getElementById('checkout-label').textContent = `Proceed to Payment — $${PRICES[selectedMonths]}`;
+            }
+        }
+
+        init();
+        updateSummary();
+    </script>
+</body>
+</html>

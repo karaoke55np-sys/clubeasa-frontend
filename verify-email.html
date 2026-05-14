@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email — clubeasa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="screen active" style="display:flex;justify-content:center;align-items:center;min-height:100vh;">
+            <div class="glass-card" style="max-width:500px;width:100%;text-align:center;padding:40px 30px;">
+
+                <!-- Loading state -->
+                <div id="state-loading">
+                    <div style="font-size:60px;color:var(--primary-color);margin-bottom:20px;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <h2 style="color:var(--primary-color);">Verifying your email...</h2>
+                    <p style="color:rgba(255,255,255,0.7);">Just a moment.</p>
+                </div>
+
+                <!-- Success state -->
+                <div id="state-success" style="display:none;">
+                    <div style="font-size:80px;color:var(--success-color,#00e676);margin-bottom:20px;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 style="color:var(--success-color,#00e676);">Email Verified! 🎉</h2>
+                    <p id="success-email" style="color:rgba(255,255,255,0.8);margin-bottom:8px;"></p>
+                    <p style="color:rgba(255,255,255,0.7);">You can now log in and access all features.</p>
+                    <div style="margin-top:30px;">
+                        <a href="index.html" class="btn-primary" style="padding:12px 36px;text-decoration:none;display:inline-block;">
+                            <i class="fas fa-sign-in-alt"></i> Go to Login
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Error state -->
+                <div id="state-error" style="display:none;">
+                    <div style="font-size:80px;color:var(--danger-color,#ff5252);margin-bottom:20px;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2 style="color:var(--danger-color,#ff5252);">Verification Failed</h2>
+                    <p id="error-message" style="color:rgba(255,255,255,0.8);margin-bottom:20px;">
+                        This link is invalid or has expired.
+                    </p>
+
+                    <div style="margin-top:24px;padding:20px;background:rgba(0,212,255,0.08);border-radius:10px;border:1px solid rgba(0,212,255,0.2);">
+                        <p style="color:rgba(255,255,255,0.85);font-size:14px;margin-bottom:14px;">
+                            Need a new verification link?
+                        </p>
+                        <input type="email" id="resend-email" placeholder="Enter your email"
+                               style="width:100%;padding:10px 14px;background:rgba(255,255,255,0.05);
+                                      border:1px solid rgba(255,255,255,0.15);border-radius:6px;
+                                      color:#fff;font-size:14px;margin-bottom:10px;">
+                        <button id="resend-btn" class="btn-primary" style="padding:10px 24px;">
+                            <i class="fas fa-paper-plane"></i> Resend Verification
+                        </button>
+                        <p id="resend-status" style="margin-top:12px;font-size:13px;color:rgba(255,255,255,0.7);"></p>
+                    </div>
+
+                    <div style="margin-top:24px;">
+                        <a href="index.html" style="color:var(--primary-color);text-decoration:none;font-size:14px;">
+                            ← Back to Home
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://clubeasa-backend.onrender.com';
+
+        const params = new URLSearchParams(window.location.search);
+        const token  = params.get('token');
+
+        const $ = id => document.getElementById(id);
+        const show = id => {
+            ['state-loading', 'state-success', 'state-error'].forEach(s => $(s).style.display = 'none');
+            $(id).style.display = 'block';
+        };
+
+        async function verify() {
+            if (!token) {
+                $('error-message').textContent = 'No verification token provided.';
+                show('state-error');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/api/auth/verify-email?token=${encodeURIComponent(token)}`);
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    if (data.email) $('success-email').textContent = data.email;
+                    show('state-success');
+                } else {
+                    $('error-message').textContent = data.error || 'This link is invalid or has expired.';
+                    show('state-error');
+                }
+            } catch (e) {
+                $('error-message').textContent = 'Network error. Please try again.';
+                show('state-error');
+            }
+        }
+
+        $('resend-btn').addEventListener('click', async () => {
+            const email = $('resend-email').value.trim();
+            const status = $('resend-status');
+            if (!email) { status.textContent = 'Please enter your email.'; status.style.color = '#ff8a80'; return; }
+
+            $('resend-btn').disabled = true;
+            status.textContent = 'Sending...';
+            status.style.color = 'rgba(255,255,255,0.7)';
+
+            try {
+                const res = await fetch(`${API_URL}/api/auth/resend-verification`, {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ email }),
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    status.textContent = data.message || 'Verification email sent! Check your inbox.';
+                    status.style.color = '#69f0ae';
+                } else {
+                    status.textContent = data.error || 'Failed to send. Please try again.';
+                    status.style.color = '#ff8a80';
+                }
+            } catch (e) {
+                status.textContent = 'Network error. Please try again.';
+                status.style.color = '#ff8a80';
+            } finally {
+                $('resend-btn').disabled = false;
+            }
+        });
+
+        verify();
+    </script>
+</body>
+</html>

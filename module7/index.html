@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Maintenance Practice | Module 07</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="./manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ANIMATED BACKGROUND -->
+    <div class="matrix-bg"></div>
+
+    <!-- Draggable Mode Switcher -->
+    <div class="mode-switcher">
+        <button class="mode-btn active" data-mode="dark">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="mode-btn" data-mode="light">
+            <i class="fas fa-sun"></i>
+        </button>
+        <button class="mode-btn" data-mode="yellow">
+            <i class="fas fa-brush"></i>
+        </button>
+    </div>
+    
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        <!-- HOME SCREEN -->
+        <section id="home-screen" class="screen active">
+            <div class="screen-content">
+                <!-- HEADER -->
+                <div class="header">
+                    <div class="logo-container">
+                        <div class="logo-icon pulse">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1 class="main-title">MAINTENANCE</h1>
+                            <h1 class="main-title accent">PRACTICE</h1>
+                            <div class="subtitle">
+                                <span class="module-badge">MODULE 07</span>
+                                <span class="license-badge">B2 LICENSE</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="developer-info slide-in">
+                        <div class="dev-card">
+                            <i class="fas fa-code"></i>
+                            <div class="dev-details">
+                                <span class="dev-name">S. KHADGI</span>
+                                <span class="dev-email">sujankhadgi8848@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- STATS CARDS -->
+                <div class="stats-container">
+                    <div class="stat-card animate">
+                        <div class="stat-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="total-questions">0</span>
+                            <span class="stat-label">QUESTIONS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card animate delay-1">
+                        <div class="stat-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="total-topics">0</span>
+                            <span class="stat-label">TOPICS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card animate delay-2">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="progress-percent">0%</span>
+                            <span class="stat-label">PROGRESS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card animate delay-3">
+                        <div class="stat-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="pass-rate">0%</span>
+                            <span class="stat-label">PASS RATE</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MAIN ACTIONS -->
+                <div class="actions-container">
+                    <div class="action-grid">
+                        <button class="action-btn primary" id="btn-syllabus">
+                            <i class="fas fa-book-open"></i>
+                            <span>Syllabus</span>
+                        </button>
+                        
+                        <button class="action-btn secondary" id="btn-contents">
+                            <i class="fas fa-folder-open"></i>
+                            <span>Contents</span>
+                        </button>
+                        
+                        <button class="action-btn tertiary" id="btn-flag-questions">
+                            <i class="fas fa-flag"></i>
+                            <span>Flagged</span>
+                            <span class="notification-badge" id="flag-count-badge">0</span>
+                        </button>
+                        
+                        <button class="action-btn quaternary" id="btn-bookmarks">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Bookmarks</span>
+                            <span class="notification-badge" id="bookmark-count-badge">0</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- QUICK ACTIONS -->
+                <div class="quick-actions">
+                    <button class="quick-btn glow" id="btn-continue">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Continue Session</span>
+                    </button>
+                    
+                    <button class="quick-btn alt-glow" id="btn-random-test">
+                        <i class="fas fa-random"></i>
+                        <span>Random Test (60)</span>
+                    </button>
+                    
+                    <div class="batch-selector-container">
+                        <select id="random-batch-select" class="batch-selector">
+                            <option value="0">Auto (Next Available)</option>
+                        </select>
+                        <button class="quick-btn gradient-purple" id="btn-start-random-batch">
+                            <i class="fas fa-play"></i>
+                            <span>Start Batch</span>
+                        </button>
+                    </div>
+                    
+                    <button class="quick-btn gradient-pink" id="btn-reset-random">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Reset Random</span>
+                    </button>
+                </div>
+                
+                <!-- PROGRESS BAR -->
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <span>Learning Progress</span>
+                        <span id="overall-progress">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FOOTER -->
+            <div class="footer">
+                <div class="footer-content">
+                    <div class="tech-badge">
+                        <i class="fas fa-microchip"></i>
+                        <span>EASA Compliant</span>
+                    </div>
+                    <div class="version">v2.0 | Professional Edition</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- TOPICS SCREEN -->
+        <section id="topics-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('home')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Select Topics</h2>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="app.showModal('flagged-modal')">
+                        <i class="fas fa-flag"></i>
+                        <span class="badge" id="flag-count-header">0</span>
+                    </button>
+                    <button class="icon-btn" onclick="app.showModal('bookmarks-modal')">
+                        <i class="fas fa-bookmark"></i>
+                        <span class="badge" id="bookmark-count-header">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="screen-content">
+                <!-- CONFIGURATION PANEL -->
+                <div class="config-panel slide-down">
+                    <div class="config-item">
+                        <label><i class="fas fa-sort-amount-down"></i> Question Type</label>
+                        <div class="toggle-group">
+                            <button class="toggle-btn active" data-type="sequential">Sequential</button>
+                            <button class="toggle-btn" data-type="random">Random</button>
+                        </div>
+                    </div>
+                    
+                    <div class="selected-info">
+                        <div class="info-item">
+                            <i class="fas fa-book"></i>
+                            <span id="selected-topic">No topic selected</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-question-circle"></i>
+                            <span id="selected-count">0 questions</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TOPICS GRID -->
+                <div class="topics-grid-container">
+                    <div class="topics-grid" id="topics-grid"></div>
+                </div>
+                
+                <!-- ACTION BUTTONS -->
+                <div class="action-bar">
+                    <button class="btn primary large" id="start-test-btn" disabled>
+                        <i class="fas fa-rocket"></i> Start Test
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- TEST SCREEN -->
+        <section id="test-screen" class="screen">
+            <div class="test-header">
+                <div class="test-info">
+    <button class="back-to-hub-btn" onclick="window.location.href='../index.html'">
+        <i class="fas fa-home"></i> clubeasa
+    </button>
+    <button class="back-btn" onclick="showScreen('topics')">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    <div class="test-details">
+        <span class="test-name" id="current-topic-name">Topic</span>
+        <span class="test-type" id="test-type-badge">Sequential</span>
+    </div>
+</div>
+                
+                <div class="test-progress">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="test-progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="test-progress-text">0/0</span>
+                </div>
+                
+                <div class="timer-container" id="timer-container" style="display: none;">
+                    <div class="timer-icon">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div class="timer-display" id="timer-display">70:00</div>
+                    <div class="timer-progress-container">
+                        <div class="timer-progress-bar" id="timer-progress-bar"></div>
+                    </div>
+                </div>
+                
+                <div class="edit-question-controls">
+                    <button class="edit-btn" id="edit-question-btn" title="Edit Question">
+                        <i class="fas fa-pencil-alt"></i>
+                        <span>Edit</span>
+                    </button>
+                    <button class="restore-btn" id="restore-question-btn" title="Restore Original" disabled>
+                        <i class="fas fa-undo-alt"></i>
+                        <span>Restore</span>
+                    </button>
+                </div>
+                
+                <div class="test-actions">
+                    <button class="action-icon group-mode-btn" id="group-mode-btn" title="Group Mode (Save to Playlist)">
+                        <i class="fas fa-layer-group"></i>
+                    </button>
+                    <button class="action-icon" id="flag-question-btn" title="Flag Question">
+                        <i class="far fa-flag"></i>
+                    </button>
+                    <button class="action-icon" id="add-note-btn" title="Add Note">
+                        <i class="far fa-sticky-note"></i>
+                    </button>
+                    <button class="action-icon" id="bookmark-question-btn" title="Bookmark">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="test-content">
+                <div class="question-grid-container" id="question-grid-container" style="display: none;">
+                    <div class="question-grid-header">
+                        <h4><i class="fas fa-th"></i> Question Navigator</h4>
+                        <div class="grid-controls">
+                            <span class="grid-page-indicator" id="grid-page">1/1</span>
+                        </div>
+                    </div>
+                    <div class="question-grid" id="question-grid"></div>
+                </div>
+                
+                <div class="test-main-area">
+                    <div class="question-container">
+                        <div class="question-header">
+                            <span class="question-number" id="current-question-number">Q1</span>
+                            <span class="question-status" id="question-status">Unanswered</span>
+                        </div>
+                        
+                        <div class="question-text" id="question-text"></div>
+                        
+                        <div class="options-container" id="options-container"></div>
+                        
+                        <div class="notes-section" id="notes-section" style="display: none;">
+                            <div class="notes-header">
+                                <h4><i class="fas fa-sticky-note"></i> Your Notes</h4>
+                                <button class="edit-btn" onclick="editNote()">Edit</button>
+                            </div>
+                            <div class="notes-content" id="saved-note-text"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="compact-grid" id="compact-grid" style="display: none;">
+                        <div class="compact-grid-header">
+                            <span><i class="fas fa-th"></i> Navigator</span>
+                            <button class="compact-grid-toggle" id="toggle-compact-grid">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="compact-grid-items" id="compact-grid-items"></div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="nav-btn" id="prev-btn" onclick="prevQuestion()">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="nav-btn primary" id="next-btn" onclick="nextQuestion()">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- RESULTS SCREEN -->
+        <section id="results-screen" class="screen">
+            <div class="results-content">
+                <div class="result-card">
+                    <div class="result-icon" id="result-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    
+                    <div class="result-header">
+                        <h2 id="result-title">Batch Completed</h2>
+                        <p id="result-subtitle">Topic Name (Batch 1/4)</p>
+                    </div>
+                    
+                    <div class="result-score">
+                        <div class="score-circle">
+                            <span class="score-value" id="score-percentage">0%</span>
+                        </div>
+                        <div class="score-details">
+                            <span id="score-text">0/0 Correct</span>
+                            <span class="pass-indicator" id="pass-indicator"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="correct-count">0</span>
+                            <span class="stat-label">Correct</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="incorrect-count">0</span>
+                            <span class="stat-label">Incorrect</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="total-questions-count">0</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button class="btn" onclick="showScreen('topics')">
+                            <i class="fas fa-list"></i> Topics
+                        </button>
+                        <button class="btn" onclick="continueTest()" style="background: var(--warning-color); color: white; display: none;" id="continue-btn">
+                            <i class="fas fa-play"></i> Next Batch
+                        </button>
+                        <button class="btn" onclick="reviewResults()" style="background: var(--accent-color); color: var(--dark-color);">
+                            <i class="fas fa-eye"></i> Review
+                        </button>
+                        <button class="btn primary" onclick="retakeCurrentBatch()">
+                            <i class="fas fa-redo"></i> Retake Batch
+                        </button>
+                        <button class="btn outline" onclick="retakeFromBeginning()">
+                            <i class="fas fa-undo"></i> Start Over
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- REVIEW SCREEN -->
+        <section id="review-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('results')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Review Test</h2>
+            </div>
+            
+            <div class="screen-content">
+                <div class="review-container" id="review-container"></div>
+                
+                <div class="action-bar">
+                    <button class="btn outline" onclick="showScreen('results')">
+                        <i class="fas fa-arrow-left"></i> Back to Results
+                    </button>
+                    <button class="btn primary" onclick="retakeTest()">
+                        <i class="fas fa-redo"></i> Retake Test
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SYLLABUS MODAL -->
+        <div id="syllabus-modal" class="modal">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h3><i class="fas fa-book-open"></i> Module 07 Syllabus</h3>
+                    <button class="close-btn" onclick="closeModal('syllabus-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="topic-item"><span class="topic-number">1.</span> Safety Precautions - Aircraft and Workshop</div>
+                    <div class="topic-item"><span class="topic-number">2.</span> Workshop Practices</div>
+                    <div class="topic-item"><span class="topic-number">3.</span> Tools</div>
+                    <div class="topic-item"><span class="topic-number">4.</span> Avionics General Test Equipments</div>
+                    <div class="topic-item"><span class="topic-number">5A.</span> Engineering Drawings, Diagram & Standards (Part A)</div>
+                    <div class="topic-item"><span class="topic-number">5B.</span> Engineering Drawings, Diagram & Standards (Part B)</div>
+                    <div class="topic-item"><span class="topic-number">6.</span> Fits & Clearances</div>
+                    <div class="topic-item"><span class="topic-number">7A.</span> EWIS (Part A)</div>
+                    <div class="topic-item"><span class="topic-number">7B.</span> EWIS (Part B)</div>
+                    <div class="topic-item"><span class="topic-number">15A.</span> Welding, Brazing, Soldering & Bonding (Part A)</div>
+                    <div class="topic-item"><span class="topic-number">15B.</span> Welding, Brazing, Soldering & Bonding (Part B)</div>
+                    <div class="topic-item"><span class="topic-number">16A.</span> Aircraft Weight and Balance</div>
+                    <div class="topic-item"><span class="topic-number">17.</span> Aircraft Handling and Storage</div>
+                    <div class="topic-item"><span class="topic-number">18A.</span> Disassembly, Inspection, Repair & Assembly (Part A)</div>
+                    <div class="topic-item"><span class="topic-number">18C.</span> Disassembly, Inspection, Repair & Assembly (Part C)</div>
+                    <div class="topic-item"><span class="topic-number">18D.</span> Disassembly, Inspection, Repair & Assembly (Part D)</div>
+                    <div class="topic-item"><span class="topic-number">18E.</span> Disassembly, Inspection, Repair & Assembly (Part E)</div>
+                    <div class="topic-item"><span class="topic-number">19A.</span> Abnormal Events</div>
+                    <div class="topic-item"><span class="topic-number">20.</span> Maintenance Procedure</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FLAGGED MODAL -->
+        <div id="flagged-modal" class="modal">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h3><i class="fas fa-flag"></i> Flagged Questions</h3>
+                    <button class="close-btn" onclick="closeModal('flagged-modal')">&times;</button>
+                    <div class="modal-actions">
+                        <div class="sort-control">
+                            <label>Sort by:</label>
+                            <select id="flag-sort">
+                                <option value="date">Date</option>
+                                <option value="topic">Topic</option>
+                            </select>
+                        </div>
+                        <button class="btn danger" id="clear-all-flags">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+        
+        <!-- BOOKMARKS MODAL -->
+        <div id="bookmarks-modal" class="modal">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h3><i class="fas fa-bookmark"></i> Bookmarks</h3>
+                    <button class="close-btn" onclick="closeModal('bookmarks-modal')">&times;</button>
+                    <button class="btn outline" id="reset-all-bookmarks">
+                        <i class="fas fa-redo"></i> Reset All
+                    </button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+        
+        <!-- GROUP MODE MODAL -->
+        <div id="group-modal" class="modal">
+            <div class="modal-content slide-up" style="max-width: 700px;">
+                <div class="modal-header">
+                    <h3><i class="fas fa-layer-group"></i> Question Groups (Playlists)</h3>
+                    <button class="close-btn" onclick="closeModal('group-modal')">&times;</button>
+                </div>
+                <div class="modal-body" id="group-modal-body"></div>
+            </div>
+        </div>
+        
+        <!-- NOTES MODAL -->
+        <div id="notes-modal" class="modal">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h3><i class="fas fa-sticky-note"></i> Notes</h3>
+                    <button class="close-btn" onclick="closeModal('notes-modal')">&times;</button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- IMAGE MODAL FOR ENLARGED DIAGRAMS -->
+    <div id="image-modal" class="image-modal" onclick="closeImageModal()">
+        <div class="image-modal-content" onclick="event.stopPropagation()">
+            <button class="image-modal-close" onclick="closeImageModal()">&times;</button>
+            <img id="modal-image" src="" alt="Enlarged diagram">
+            <div class="image-modal-caption" id="modal-caption"></div>
+        </div>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">Initializing System...</div>
+        </div>
+    </div>
+
+    <!-- Load Data Files -->
+    <script src="topic1.js"></script>
+    <script src="topic2.js"></script>
+    <script src="topic3.js"></script>
+    <script src="topic4.js"></script>
+    <script src="topic5.js"></script>
+    <script src="topic6.js"></script>
+    <script src="topic7.js"></script>
+    <script src="topic15a.js"></script>
+    <script src="topic15b.js"></script>
+    <script src="topic16.js"></script>
+    <script src="topic17.js"></script>
+    <script src="topic18a.js"></script>
+    <script src="topic18c.js"></script>
+    <script src="topic18d.js"></script>
+    <script src="topic18e.js"></script>
+    <script src="topic19a.js"></script>
+    <script src="topic20.js"></script>
+
+    <!-- Load app -->
+    <script src="app.js"></script>
+</body>
+</html>

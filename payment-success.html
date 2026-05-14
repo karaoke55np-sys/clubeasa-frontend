@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - clubeasa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="screen active" style="display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+            <div class="glass-card" style="max-width: 500px; width: 100%; text-align: center;">
+                <div style="font-size: 80px; color: var(--success-color); margin-bottom: 20px;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Payment Successful! 🎉</h2>
+                <p id="success-message">Thank you for subscribing to clubeasa!</p>
+                <p id="plan-message">Your module has been unlocked. You now have full access.</p>
+                <div id="module-info" style="margin: 20px 0; padding: 16px; background: rgba(0,212,255,0.1); border-radius: 10px; border: 1px solid rgba(0,212,255,0.3); display:none;">
+                    <p style="color: var(--primary-color); font-family: 'Orbitron', sans-serif; font-size: 13px;" id="module-detail"></p>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 6px;" id="expiry-detail"></p>
+                </div>
+                <div style="margin-top: 30px;">
+                    <a href="index.html" class="btn-primary" style="padding: 12px 30px;">
+                        <i class="fas fa-arrow-right"></i> Go to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://clubeasa-backend.onrender.com';
+
+        const MODULE_NAMES = {
+            '07': 'Module 07 — Maintenance Practice',
+            '10': 'Module 10 — Aviation Legislation',
+        };
+
+        (async () => {
+            const token  = localStorage.getItem('clubeasa_token');
+            const userId = localStorage.getItem('clubeasa_userId');
+
+            if (!token || !userId) return;
+
+            try {
+                const res  = await fetch(`${API_URL}/api/payment/status`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+
+                if (data.isSubscribed) {
+                    // Save expiry
+                    if (data.expiry) {
+                        localStorage.setItem('clubeasa_expiry', data.expiry);
+                    }
+                    localStorage.setItem('clubeasa_subscribed', 'true');
+
+                    // Save per-module access map (used by module quiz pages
+                    // to determine which specific modules are unlocked)
+                    if (data.moduleAccess) {
+                        localStorage.setItem('clubeasa_moduleAccess',
+                            JSON.stringify(data.moduleAccess));
+                    }
+
+                    // Save which modules are unlocked
+                    if (data.modules && data.modules.length > 0) {
+                        localStorage.setItem('clubeasa_modules', JSON.stringify(data.modules));
+
+                        // Show which modules were unlocked
+                        const moduleInfo   = document.getElementById('module-info');
+                        const moduleDetail = document.getElementById('module-detail');
+                        const expiryDetail = document.getElementById('expiry-detail');
+
+                        const moduleNames = data.modules.map(m => MODULE_NAMES[m] || `Module ${m}`).join(', ');
+                        const expDate     = data.expiry ? new Date(data.expiry).toLocaleDateString() : '';
+
+                        moduleDetail.textContent = `✅ Unlocked: ${moduleNames}`;
+                        expiryDetail.textContent = expDate ? `Access until: ${expDate}` : '';
+                        moduleInfo.style.display = 'block';
+
+                        document.getElementById('plan-message').textContent =
+                            `You now have full access to ${moduleNames}.`;
+                    }
+                }
+            } catch(e) {
+                console.warn('Could not sync subscription status:', e);
+            }
+        })();
+    </script>
+</body>
+</html>
